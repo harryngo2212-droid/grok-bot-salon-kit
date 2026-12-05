@@ -2,7 +2,7 @@
 
 A draft-first kit for setting up a **Grok Bot** assistant for a small salon, nail, lash, spa or beauty studio. The owner is also the receptionist, so messages pile up, reviews go unanswered and no-shows leave empty chairs. The bot drafts replies, reminders and posts. **A person approves everything.** Nothing is sent, posted, booked or charged by the bot.
 
-Built with Grok Bot and Grok Build by [Huy Ngo](https://x.com/minhhuy2212), who runs several businesses with a fleet of Grok agents and is bringing the same setup to Vietnamese-owned small businesses. English and Vietnamese throughout.
+Built with Grok Bot and Grok Build by [Huy Ngo](https://x.com/minhhuy2212), an airline flight attendant who runs his own businesses with a fleet of Grok agents (3 always-on servers today, more to come). My mission: **I will build whatever a Vietnamese-owned business needs, in Vietnam or in the USA, no matter the type or size, using Grok Build and run it on Grok Bot.** This salon kit is one first example, and the [fleet starter](https://github.com/harryngo2212-droid/grok-bot-fleet-starter) is another. Neither is the limit. English and Vietnamese throughout.
 
 **Live demo (fake data):** https://sable-reef-f6kz.here.now/ runs the booking engine in the browser. Pick a service and a day to see open start times that respect duration, a cleanup buffer and 12-hour notice.
 
@@ -46,6 +46,8 @@ With Grok Bot: create a bot, paste `bot/small-studio-desk.SKILL.md` (or `bot/vi-
 - The default time zone and the tests assume `America/New_York`. Change both for your studio.
 
 ## Tiếng Việt (tóm tắt)
+
+Mục tiêu của mình: **xây bất cứ thứ gì một doanh nghiệp của người Việt ở Việt Nam hoặc ở Mỹ cần, bất kể loại hình hay quy mô, bằng Grok Build và chạy trên Grok Bot.** Bộ công cụ cho tiệm làm đẹp này chỉ là một ví dụ đầu tiên.
 
 Bộ công cụ **Grok Bot** cho tiệm nail, spa, lông mi và studio làm đẹp nhỏ, nơi chủ tiệm cũng là lễ tân. Trợ lý chỉ **soạn nháp** (nhắc lịch, trả lời tin nhắn, trả lời đánh giá, gợi ý bài đăng, nhắc khách hẹn lại) và **chủ tiệm duyệt từng tin**. Trợ lý không tự gửi, không tự đăng, không tự đặt hay hủy lịch.
 
