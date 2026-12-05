@@ -1,0 +1,13 @@
+# Local-SEO and site launch checklist (preview first, noindexed)
+- [ ] Facts file confirmed: name, address, phone, hours, services. Conflicts listed, not guessed.
+- [ ] Preview on a noindexed host (meta robots + X-Robots-Tag + robots.txt Disallow + visible "Preview only" banner).
+- [ ] Titles and meta descriptions per page; one h1; descriptive alt text; width/height on images; fonts display:swap.
+- [ ] LocalBusiness schema matching the visible name, address, phone (no rating or license claims unless verified).
+- [ ] FAQ page + FAQPage schema using only confirmed answers.
+- [ ] Redirect map for old URLs; sitemap; llms.txt (optional).
+- [ ] Booking link tested on phone (390 px) and desktop (1280 px).
+- [ ] Google Business Profile matches the site (name, address, phone, hours); duplicates flagged.
+- [ ] Analytics ID is the client's own; preview hosts excluded.
+- [ ] Gallery: only own work with consent rows; stage labels from alt text only.
+- [ ] Claims review: no "#1", "best", license, medical or result claims without proof.
+- [ ] Owner's written OK + operator's go-ahead before removing noindex.

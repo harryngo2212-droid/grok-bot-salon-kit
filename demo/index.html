@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Booking engine demo · fake data</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:640px;margin:0 auto;padding:24px;color:#222;background:#faf7f5}
+h1{font-size:22px;margin:0 0 4px}.n{color:#777;font-size:14px}
+label{display:block;margin:14px 0 4px;font-weight:600}
+select,input{font:inherit;padding:8px;border:1px solid #ccc;border-radius:8px;width:100%}
+.slots{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.slot{padding:8px 12px;border-radius:99px;border:1px solid #c9a;background:#fff;cursor:pointer}
+.slot.x{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.msg{margin-top:16px;padding:12px;border-radius:10px;background:#fff;border:1px dashed #bbb;white-space:pre-wrap}
+</style></head><body>
+<h1>Booking engine demo</h1>
+<p class="n">Fake services, fake hours (Mon–Sat 10:00–18:00 Eastern Time). Nothing is saved or sent. Existing "bookings" are made up. Slots honor duration, cleanup buffer and 12-hour notice.</p>
+<label for="svc">Service</label><select id="svc"></select>
+<label for="day">Day</label><input id="day" type="date">
+<div id="slots" class="slots"></div>
+<div id="msg" class="msg">Pick a day to see open times.</div>
+<script type="module">
+import { slotsForDay, canBook, zonedToUtc, utcToZoned, addDays } from '../booking-engine/availability.js';
+import { SERVICES } from '../booking-engine/sample-services.js';
+const svc=document.getElementById('svc'), day=document.getElementById('day'), box=document.getElementById('slots'), msg=document.getElementById('msg');
+SERVICES.forEach(s=>svc.add(new Option(`${s.en} · ${s.durationMin} min + ${s.bufferMin} min cleanup`,s.id)));
+const today=utcToZoned(Date.now()).date; day.min=today; day.value=addDays(today,2);
+function busyFor(d){ // two fake bookings per day, same times
+  return [['12:00','14:00'],['15:30','16:30']].map(([a,b])=>({startUtc:zonedToUtc(d,a),endUtc:zonedToUtc(d,b),bufferMin:30,status:'approved'}));
+}
+function render(){
+  const s=SERVICES.find(x=>x.id===svc.value), d=day.value; if(!d) return;
+  const busy=busyFor(d), open=slotsForDay({dateStr:d,service:s,busy});
+  box.innerHTML='';
+  if(!open.length){msg.textContent='No open times: closed, fully booked, or inside the 12-hour notice.';return;}
+  open.forEach(o=>{const b=document.createElement('button');b.className='slot';b.textContent=o.label;
+    b.onclick=()=>{msg.textContent=`DRAFT, not sent.\nRequest: ${s.en} on ${d} at ${o.label}.\ncanBook check: ${canBook({startUtc:o.startUtc,service:s,busy})}`};box.appendChild(b)});
+  msg.textContent=`${open.length} open start times. Click one to see the draft request.`;
+}
+svc.onchange=day.onchange=render; render();
+</script></body></html>

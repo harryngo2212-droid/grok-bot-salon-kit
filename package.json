@@ -1,0 +1,9 @@
+{
+  "name": "grok-bot-salon-kit",
+  "version": "0.1.0",
+  "description": "A draft-first Grok Bot kit for small salons, nail and beauty studios, with Vietnamese bot instructions.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": { "test": "node --test booking-engine/availability.test.js" },
+  "engines": { "node": ">=18" }
+}
